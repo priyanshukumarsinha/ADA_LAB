@@ -20,6 +20,10 @@ int partition(int a[], int first, int last){
         do{
             i++;
         }
+        while(i<last && a[i]<v);
+        do{
+            j--;
+        }
         while(a[j]>v);
         if(i<j){
             temp = a[i];
@@ -38,7 +42,6 @@ int main(){
     scanf("%d", &n);
     printf("\nEnter the Elements to sort : ");
     for(i=0; i<n; i++){
-        printf("%d", i);
         scanf("%d", &a[i]);
     }
     qsort(a,0, n-1);

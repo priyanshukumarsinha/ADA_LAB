@@ -1,45 +1,37 @@
 #include<stdio.h>
-#include<conio.h>
+
 void merge(int[],int,int,int);
-void merge sort(int[],int,int);
-void merge(int a[25],int low, int m)
+void mergesort(int[],int,int);
+
+void merge(int a[],int low,int mid,int high)
 {
     int b[25],h,i,j,k;
     h=low;
     i=low;
     j=mid+1;
-    while(h<=mid)&&(j<=high))
+    while(h<=mid && j<=high)
     {
-        if(a[h]<a[j])
-        {   b[i]=a[h];
-            h++;  
-        }else
+        if(a[h]<=a[j])
         {
-            [i]=a[j];
+            b[i]=a[h];
+            h++;
+        }
+        else
+        {
+            b[i]=a[j];
             j++;
-        }i++;
+        }
+        i++;
     }
-    if(h>mid)
-    {
-        for(k=j; k<=high; k++)
-        {
-            b[i]=[k];
-            i++;
-        }
-    }else
-    {
-        for(k=h; k<=mid; k++)
-        {
-            b[i]=a[k];
-            i++;
-        }
-        for(k=low;k<=high;k++)
-        {
-            a[k]=b[k];
-        }
-    }
+    for(k=j; h>mid && k<=high; k++)
+        b[i++]=a[k];
+    for(k=h; k<=mid; k++)
+        b[i++]=a[k];
+    for(k=low; k<=high; k++)
+        a[k]=b[k];
+}
 
-void mergesort(int a[25],int low,int high )
+void mergesort(int a[],int low,int high)
 {
     int mid;
     if(low<high)
@@ -50,24 +42,20 @@ void mergesort(int a[25],int low,int high )
         merge(a,low,mid,high);
     }
 }
-void main()
+
+int main()
 {
     int a[25],i,n;
-    clrscr();
-    printf("\n Enter the size of the elements to be sorted:");
-    scanf("%d",&n);
-    printf("\n Enter the elements to sort");
-    scanf("%d",&n);
-    printf("\n Enter the elements to sort");
+    printf("\n Enter the number of elements (up to 25): ");
+    if(scanf("%d",&n)!=1 || n<1 || n>25)
+        return 1;
+    printf("\n Enter the elements to sort: ");
     for(i=0; i<n; i++)
         scanf("%d",&a[i]);
-    printf("\n The elements before sorting are:");
-    for(i=0; i<n; i++)
-        printf("%d\t",a[i]);
     mergesort(a,0,n-1);
-    printf("\n The elements after sorting are:");
+    printf("\n The elements after sorting are: ");
     for(i=0; i<n; i++)
         printf("%d\t",a[i]);
-    getch();
-}
+    printf("\n");
+    return 0;
 }
